@@ -16,7 +16,8 @@ dotnet publish .\WinUIRepro\WinUIRepro.csproj
 
 The second command fails with `NETSDK1047`: the assets file has no
 `net10.0-windows10.0.19041.0/win-x64` target. Supplying only `-r win-x64`
-instead fails with `NETSDK1112` because the runtime pack was not restored.
+may also fail with `NETSDK1112` on a clean cache because the runtime pack was
+not restored; it can succeed if the required pack is already cached.
 The same publish succeeds when the restore-relevant property is explicit:
 
 ```powershell
